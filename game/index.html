@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div
+      class="game-container"
+      style="
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 1000px;
+        height: 600px;
+        margin: auto;
+      "
+    >
+      <div
+        id="welcome-screen"
+        style="
+          position: absolute;
+          width: 1000px;
+          height: 600px;
+          background: #2c3e50;
+          color: white;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          z-index: 100;
+        "
+      >
+        <h1>HEAD SOCCER</h1>
+
+        <input
+          type="text"
+          id="username"
+          placeholder="Masukkan Username"
+          oninput="validateForm()"
+          style="padding: 10px; margin: 10px; width: 250px"
+        />
+
+        <select
+          id="level-select"
+          style="padding: 10px; margin: 5px; width: 270px"
+        >
+          <option value="30">Easy (30s)</option>
+          <option value="20">Medium (20s)</option>
+          <option value="15">Hard (15s)</option>
+        </select>
+
+        <select
+          id="ball-select"
+          style="padding: 10px; margin: 5px; width: 270px"
+        >
+          <option value="1">Ball 01</option>
+          <option value="2">Ball 02</option>
+        </select>
+
+        <div style="margin: 10px">
+          P1:
+          <select id="p1-country">
+            <option value="Brazil">Brazil</option>
+            <option value="Japan">Japan</option>
+            <option value="Germany">Germany</option>
+            <option value="Italy">Italy</option>
+            <option value="Spain">Spain</option>
+            <option value="Portugal">Portugal</option>
+          </select>
+
+          P2:
+          <select id="p2-country">
+            <option value="Italy">Italy</option>
+            <option value="Spain">Spain</option>
+            <option value="Portugal">Portugal</option>
+            <option value="Brazil">Brazil</option>
+            <option value="Japan">Japan</option>
+            <option value="Germany">Germany</option>
+          </select>
+        </div>
+
+        <button
+          id="play-button"
+          disabled
+          onclick="startGameFromMenu()"
+          style="
+            padding: 10px 40px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            cursor: not-allowed;
+            opacity: 0.5;
+          "
+        >
+          PLAY GAME
+        </button>
+        <div
+          id="history-container"
+          style="
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            width: 300px;
+            max-height: 150px;
+            overflow-y: auto;
+          "
+        >
+          <h4 style="margin: 0 0 10px 0; color: yellow">MATCH HISTORY</h4>
+          <ul
+            id="history-list"
+            style="
+              list-style: none;
+              padding: 0;
+              font-size: 12px;
+              text-align: left;
+            "
+          ></ul>
+        </div>
+        <button
+          onclick="toggleInstructions(true)"
+          style="
+            margin-top: 10px;
+            background: none;
+            border: 1px solid white;
+            color: white;
+            cursor: pointer;
+          "
+        >
+          Instruction
+        </button>
+      </div>
+
+      <div
+        id="instruction-modal"
+        style="
+          display: none;
+          position: absolute;
+          width: 300px;
+          background: white;
+          color: black;
+          padding: 20px;
+          border-radius: 10px;
+          z-index: 20;
+          text-align: center;
+        "
+      >
+        <button
+          onclick="toggleInstructions(false)"
+          style="
+            float: right;
+            border: none;
+            background: none;
+            font-weight: bold;
+            cursor: pointer;
+          "
+        >
+          X
+        </button>
+        <h3>Cara Bermain</h3>
+        <p>P1: W,A,D & Spasi<br />P2: Panah & Enter</p>
+      </div>
+      <canvas
+        id="canvas"
+        style="border: 2px solid; background: #000; display: none"
+        width="1000"
+        height="600"
+      ></canvas>
+
+      <div
+        id="pause-menu"
+        style="
+          display: none;
+          position: absolute;
+          background: rgba(0, 0, 0, 0.8);
+          color: white;
+          text-align: center;
+          padding: 20px;
+          border-radius: 10px;
+        "
+      >
+        <h1>PAUSED</h1>
+        <button
+          onclick="resumeGame()"
+          style="
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #27ae60;
+            color: white;
+            border: none;
+          "
+        >
+          CONTINUE
+        </button>
+      </div>
+
+      <div
+        id="game-over-menu"
+        style="
+          display: none;
+          position: absolute;
+          background: rgba(0, 0, 0, 0.9);
+          color: white;
+          text-align: center;
+          padding: 30px;
+          border-radius: 10px;
+          width: 400px;
+        "
+      >
+        <h1 style="color: yellow">MATCH FINISHED</h1>
+        <p id="final-score" style="font-size: 24px"></p>
+        <button
+          onclick="saveScore()"
+          style="
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            background: #2980b9;
+            color: white;
+            border: none;
+          "
+        >
+          SAVE SCORE
+        </button>
+        <button
+          onclick="restartGame()"
+          style="
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            background: #e67e22;
+            color: white;
+            border: none;
+          "
+        >
+          RESTART
+        </button>
+      </div>
+    </div>
+    <script src="./menu.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
